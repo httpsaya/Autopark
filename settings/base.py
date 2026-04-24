@@ -11,6 +11,11 @@ from decouple import config
 # ----------------------------------------------
 # Path
 #
+CORS_ALLOW_ALL_ORIGINS = True
+
+# ----------------------------------------------
+# Path
+#
 BASE_DIR = Path(__file__).resolve().parent.parent
 ROOT_URLCONF = 'settings.urls'
 WSGI_APPLICATION = 'settings.wsgi.application'
@@ -30,9 +35,11 @@ DJANGO_AND_THIRD_PARTY_APPS = [
     'rest_framework',
     'drf_spectacular',
     'debug_toolbar',
+    'corsheaders'
 ]
 
 PROJECT_APPS = [
+    'apps.simulate.apps.SimulateConfig',
 ]
 
 INSTALLED_APPS = DJANGO_AND_THIRD_PARTY_APPS + PROJECT_APPS
@@ -41,6 +48,7 @@ INSTALLED_APPS = DJANGO_AND_THIRD_PARTY_APPS + PROJECT_APPS
 # Middleware | Templates | Validators
 #
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
