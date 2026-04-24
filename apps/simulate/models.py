@@ -14,7 +14,6 @@ from django.db.models import (
 import uuid
 
 
-
 class Vehicle(Model):
 
     DEVICE_MAX_LENGTH = 50
@@ -66,14 +65,14 @@ class Event(Model):
     SEVERITY_MAX_LENGTH = 10
 
     class EventType(TextChoices):
-        DROWSINESS         = 'DROWSINESS',         'dworsiness'
-        SPEEDING           = 'SPEEDING',           'speeding'
-        HARSH_BRAKING      = 'HARSH_BRAKING',      'harsh_breaking'
-        COLLISION_WARNING  = 'COLLISION_WARNING',  'collinsion_warning'
+        DROWSINESS = 'DROWSINESS', 'dworsiness'
+        SPEEDING = 'SPEEDING', 'speeding'
+        HARSH_BRAKING = 'HARSH_BRAKING', 'harsh_breaking'
+        COLLISION_WARNING = 'COLLISION_WARNING', 'collinsion_warning'
 
     class Severity(TextChoices):
-        LOW      = 'LOW',      'low'
-        MEDIUM   = 'MEDIUM',   'medium'
+        LOW = 'LOW', 'low'
+        MEDIUM = 'MEDIUM', 'medium'
         CRITICAL = 'CRITICAL', 'critical'
 
     vehicle=ForeignKey(

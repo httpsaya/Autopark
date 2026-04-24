@@ -1,3 +1,4 @@
+# Python Modules
 import asyncio
 import math
 import random
@@ -5,25 +6,30 @@ import time
 import uuid
 from datetime import datetime
 
+# Channel Modules
 from asgiref.sync import sync_to_async
 from channels.layers import get_channel_layer
+
+# Django Modules
 from django.core.management.base import BaseCommand
 from django.utils import timezone
 import httpx
 
+# Project Modules
 from apps.simulate.models import Event, GPSPoint, Vehicle
+
 
 ALMATY_CENTER = (43.2565, 76.9286)
 CITY_RADIUS_DEG = 0.08     
 GPS_INTERVAL_MIN = 2         
 GPS_INTERVAL_MAX = 5
 EVENTS_PER_MINUTE = 1.5        
-WEBHOOK_URL = "https://webhook.site/ВАШ-UUID"  
+WEBHOOK_URL = "https://webhook.site/1882fb0a-b630-42a3-863f-e8216017ce5e"  
 
 
 SEVERITY_WEIGHTS = {
-    "LOW":      0.5,
-    "MEDIUM":   0.35,
+    "LOW": 0.5,
+    "MEDIUM": 0.35,
     "CRITICAL": 0.15,
 }
 
@@ -58,9 +64,6 @@ class VehicleState:
         self.last_gps_at = 0.0                 
 
     def move(self):
-        """
-        One tick of movement - update course, speed and coordinates.
-        """
 
         self.heading += random.uniform(-15, 15)
         self.heading %= 360

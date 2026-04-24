@@ -10,11 +10,11 @@ from .models import (
     Event
 )
 
-class GPSPointSerializer(ModelSerializer):
 
+class GPSPointSerializer(ModelSerializer):
     class Meta: 
         """
-        Customization of the Serializer metadata
+        Customization of the Serializer metadata for GPSPoint Model
         """
         model = GPSPoint
         fields = (
@@ -27,5 +27,34 @@ class GPSPointSerializer(ModelSerializer):
         )
 
 
+class VehicleSerializer(ModelSerializer):
+    class Meta:
+        """
+        Customization of the Serializer metadata for Vehicle Model
+        """
+        model = Vehicle
+        fields = (
+            'device_id',
+            'driver_name',
+            'license_plate',
+            'is_online',
+        )
+
+
+class EventSeializer(ModelSerializer):
+    class Meta:
+        """
+        Customization of the Serializer metadata for Event Model
+        """
+        model = Event
+        fields = (
+            'vehicle',
+            'event_type',
+            'severity',
+            'lat',
+            'lng',
+            'timestamp',
+            'webhook_sent',
+        )
 
     

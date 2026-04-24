@@ -5,5 +5,5 @@ from django.urls import path
 from .consumers import FleetConsumer
 
 ws_urlpatterns = [
-    path('', FleetConsumer.as_asgi()),
+    path('ws/fleet/', FleetConsumer.as_asgi()),
 ]
